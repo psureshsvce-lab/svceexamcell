@@ -1,0 +1,161 @@
+<!doctype html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><meta charset="utf-8"></head><body>
+<title>Spot Examiner Details</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+:root{--bg:#f4f6f9;--card:#fff;--fg:#17202e;--mut:#5b6677;--line:#d5dbe5;--acc:#1b4f9c;--acc-fg:#fff;--bad:#b3261e;--ok:#17703a;--okbg:#e6f4ea;--info:#eaf1fb;--ff:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;--fh:'Space Grotesk','Inter',system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1520;--card:#18202e;--fg:#e8edf5;--mut:#9aa6b8;--line:#2d384b;--acc:#6ea4f0;--acc-fg:#0b1422;--bad:#ff8a80;--ok:#6fd392;--okbg:#14301f;--info:#1a2740;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1520;--card:#18202e;--fg:#e8edf5;--mut:#9aa6b8;--line:#2d384b;--acc:#6ea4f0;--acc-fg:#0b1422;--bad:#ff8a80;--ok:#6fd392;--okbg:#14301f;--info:#1a2740;color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font-family:var(--ff);font-size:15px;line-height:1.45;padding-inline:max(16px,env(safe-area-inset-left,0px)) max(16px,env(safe-area-inset-right,0px));padding-block:20px 48px}
+.wrap{max-width:760px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
+header{padding:4px 0 4px;display:flex;flex-direction:column;gap:4px}
+.uni{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);font-weight:600}
+h1{font-family:var(--fh);font-size:clamp(22px,4.5vw,30px);line-height:1.15;margin:0;text-wrap:balance}
+.sub{color:var(--mut);margin:0}
+fieldset{border:1px solid var(--line);background:var(--card);border-radius:8px;padding:18px 18px 20px;margin:0;min-width:0;display:grid;grid-template-columns:1fr 1fr;gap:16px 16px}
+legend{font-family:var(--fh);font-weight:600;font-size:16px;padding:0 8px;margin-left:-8px}
+.f{display:flex;flex-direction:column;gap:5px;min-width:0}.full{grid-column:1/-1}
+label{font-size:13px;font-weight:600}
+label i{color:var(--bad);font-style:normal}
+.hint{font-size:12px;color:var(--mut)}
+input,select,textarea{font:inherit;color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:9px 10px;min-width:0;width:100%;box-sizing:border-box}
+input.up{text-transform:uppercase}input,select{font-size:16px}
+input:focus-visible,select:focus-visible,button:focus-visible{outline:2px solid var(--acc);outline-offset:1px}
+input[aria-invalid="true"],select[aria-invalid="true"]{border-color:var(--bad)}
+.err{color:var(--bad);font-size:12px;min-height:0}
+.college{grid-column:1/-1;background:var(--info);border-radius:6px;padding:12px 14px;display:flex;flex-direction:column;gap:2px;border:1px solid var(--line)}
+.college .k{font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:var(--mut);font-weight:600}
+.college .v{font-weight:600}
+.college.bad{border-color:var(--bad)}
+button{font:inherit;font-weight:600;border-radius:6px;padding:11px 18px;border:1px solid var(--acc);background:var(--acc);color:var(--acc-fg);cursor:pointer}
+button.sec{background:transparent;color:var(--acc)}
+button:disabled{opacity:.5;cursor:not-allowed}
+.bar{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.note{padding:12px 14px;border-radius:6px;background:var(--info);border:1px solid var(--line);font-size:13px}
+.done{background:var(--okbg);border:1px solid var(--ok);border-radius:8px;padding:22px;display:flex;flex-direction:column;gap:8px}
+.done h2{margin:0;font-family:var(--fh);color:var(--ok)}
+.sum{display:grid;grid-template-columns:max-content 1fr;gap:4px 14px;font-size:14px}
+.sum dt{color:var(--mut)}.sum dd{margin:0;font-weight:600;overflow-wrap:anywhere}
+.adm{border:1px dashed var(--line);border-radius:8px;padding:14px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+[hidden]{display:none!important}
+@media (max-width:560px){fieldset{grid-template-columns:1fr;padding:16px 14px}}
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Space+Grotesk:wght@600&display=swap">
+<div class="wrap">
+<header>
+<div class="uni">Jawaharlal Nehru Technological University Anantapur</div>
+<h1>Spot Examiner Details</h1>
+<p class="sub">Spot Valuation, Spell-I · SVCE (BF), Tirupati. Fill every field marked * and submit once. Text you type is converted to capital letters automatically.</p>
+</header>
+<div id="gate" class="note" hidden></div>
+<form id="f" novalidate autocomplete="off">
+<div class="wrap">
+<fieldset><legend>1. Faculty and college</legend>
+<div class="f full"><label for="name">Name of the faculty * <span class="hint">(e.g. P. SURESH)</span></label><input class="up" id="name" required><div class="err" data-e="name"></div></div>
+<div class="f"><label for="cc">College code * <span class="hint">(e.g. BF)</span></label><input class="up" id="cc" maxlength="3" required><div class="err" data-e="cc"></div></div>
+<div class="f"><label for="phone">Phone number *</label><input id="phone" inputmode="numeric" maxlength="10" required><div class="err" data-e="phone"></div></div>
+<div class="college" id="cbox" aria-live="polite"><span class="k">College name and address</span><span class="v" id="cname">Enter the college code to see the college.</span><span id="caddr" class="hint"></span></div>
+<div id="other" class="full" hidden style="display:contents">
+<div class="f"><label for="ocode">College code (others) *</label><input class="up" id="ocode"><div class="err" data-e="ocode"></div></div>
+<div class="f"><label for="oname">College name (others) *</label><input class="up" id="oname"><div class="err" data-e="oname"></div></div>
+<div class="f full"><label for="oaddr">College address (others) *</label><input class="up" id="oaddr"><div class="err" data-e="oaddr"></div></div>
+</div>
+</fieldset>
+
+<fieldset><legend>2. Examination and valuation</legend>
+<div class="f full"><label for="exam">Name of the examination *</label><select id="exam" required><option value="">Select</option></select><div class="err" data-e="exam"></div></div>
+<div class="f full"><label for="subj">Name of the subject *</label><select id="subj" required><option value="">Select</option></select><div class="err" data-e="subj"></div></div>
+<div class="f full" id="osw" hidden><label for="osubj">Subject name and code *</label><input class="up" id="osubj"><div class="err" data-e="osubj"></div></div>
+<div class="f"><label for="scripts">No. of scripts *</label><input id="scripts" inputmode="numeric" required><div class="err" data-e="scripts"></div></div>
+<div class="f"><label for="tb">Total number of bundles *</label><input id="tb" inputmode="numeric" required><div class="err" data-e="tb"></div></div>
+<div class="f full"><label for="bn">Bundle numbers * <span class="hint">(e.g. 21,25,32)</span></label><input class="up" id="bn" required><div class="err" data-e="bn"></div></div>
+<div class="f"><label for="lt">Bundle numbers with fewer than 40 scripts</label><input class="up" id="lt" placeholder="NO"><div class="hint">Type NO if none.</div><div class="err" data-e="lt"></div></div>
+<div class="f"><label for="gt">Bundle numbers with more than 40 scripts</label><input class="up" id="gt" placeholder="NO"><div class="hint">Type NO if none.</div><div class="err" data-e="gt"></div></div>
+<div class="f full"><label for="role">Role in this spot valuation *</label><select id="role"><option value="EXAMINER">EXAMINER</option><option value="CHIEF EXAMINER">CHIEF EXAMINER</option></select></div>
+<div id="cbx" class="full" hidden style="display:contents">
+<div class="f"><label for="cb">Bundles checked as Chief Examiner *</label><input id="cb" inputmode="numeric"><div class="err" data-e="cb"></div></div>
+<div class="f"><label for="cd">No. of days as Chief Examiner *</label><input id="cd" inputmode="numeric"><div class="err" data-e="cd"></div></div>
+</div>
+</fieldset>
+
+<fieldset><legend>3. Bank details</legend>
+<div class="f full"><label for="bname">Name of the examiner (as per bank) *</label><input class="up" id="bname" required><div class="err" data-e="bname"></div></div>
+<div class="f"><label for="acc">Account number *</label><input id="acc" inputmode="numeric" required><div class="err" data-e="acc"></div></div>
+<div class="f"><label for="bank">Name of the bank *</label><input class="up" id="bank" required><div class="err" data-e="bank"></div></div>
+<div class="f"><label for="branch">Name of the branch *</label><input class="up" id="branch" required><div class="err" data-e="branch"></div></div>
+<div class="f"><label for="ifsc">IFSC code *</label><input class="up" id="ifsc" maxlength="11" required><div class="err" data-e="ifsc"></div></div>
+<div class="f"><label for="pan">PAN number *</label><input class="up" id="pan" maxlength="10" required><div class="err" data-e="pan"></div></div>
+</fieldset>
+
+<fieldset><legend>4. Claims (if applicable)</legend>
+<div class="f"><label for="ta">TA amount</label><input id="ta" inputmode="numeric"><div class="err" data-e="ta"></div></div>
+<div class="f"><label for="da">DA amount</label><input id="da" inputmode="numeric"><div class="err" data-e="da"></div></div>
+<div class="f"><label for="lodge">Lodge bill amount</label><input id="lodge" inputmode="numeric"><div class="err" data-e="lodge"></div></div>
+</fieldset>
+
+<div class="bar"><button type="submit" id="go">Submit details</button><span id="msg" class="hint" role="status"></span></div>
+</div>
+</form>
+<section id="ok" class="done" hidden aria-live="polite"><h2>Details submitted</h2><dl class="sum" id="sum"></dl><div class="bar"><button class="sec" id="again" type="button">Submit for another examiner</button></div></section>
+</div>
+<script>
+// PASTE your Apps Script web app /exec URL below (between the quotes)
+const WEBAPP_URL="PASTE_YOUR_EXEC_URL_HERE";
+
+const COL={"2Q":["Chadalawada Venkata Subbaiah College of Engineering","Chittoor"],"8P":["Aditya College of Engineering","Chittoor"],"AK":["Annamacharya Institute of Technology and Sciences","Chittoor"],"KD":["Arpitha Srinivas College of Pharmacy","Chittoor"],"P1":["Chadalawada Ramanamma Engineering College","Chittoor"],"3G":["KMM Institute of Technology and Science","Chittoor"],"9M":["Golden Valley Integrated Campus","Chittoor"],"3D":["J.B.Women s Engineering College","Chittoor"],"3F":["KKC Institute of Technology and Engineering","Chittoor"],"KC":["MJR Institute of Business Management","Chittoor"],"3P":["Priyadarshini Institute of Technology","Chittoor"],"F4":["Kuppam Engineering College","Chittoor"],"8X":["M.J.R. College of Engineering and Technology","Chittoor"],"69":["Madanapalle Institute of Technology and Science","Chittoor"],"HW":["Mahathi College of Pharmacy","Chittoor"],"HR":["Mother Theresa Institute of Engineering and Technology","Chittoor"],"HT":["Sai Sakthi Engineering College","Chittoor"],"CP":["Seshachala College of Pharmacy","Chittoor"],"JM":["Seshachala Institute of Engineering and Technology","Chittoor"],"3U":["Seshachala Institute of Technology","Chittoor"],"JA":["Seshachala Venkata Subbaiah PG College","Chittoor"],"CQ":["Seven Hills College of Pharmacy","Chittoor"],"4A":["Shree Institute of Technical Education","Chittoor"],"JE":["Shree Rama Educational Society Group of Institutions","Chittoor"],"SDTN":["Siddharth Institute of Engineering and Technology","Chittoor"],"4E":["Siddartha Institute of Science and Technology","Chittoor"],"42":["Sri Padmavathi School of Pharmacy","Chittoor"],"W5":["Sir Vishveshwaraiah Institute of Science and Technology","Chittoor"],"4C":["Sree Rama Engineering College","Chittoor"],"P9":["Sree Vidyanikethan College of Pharmacy","Chittoor"],"12":["Sree Vidyanikethan Engineering College. Autonomous","Chittoor"],"75":["Sreenivasa Institute of Technology and Management Studies AUTONOMOUS","Chittoor"],"38":["Sri Kalahastheeswara Institute of Technology","Chittoor"],"Q0":["Sri Krishna Chaithanya College of Pharmacy","Chittoor"],"JB":["Vignanasudha Institute of Management and Technology","Chittoor"],"G0":["Sri Venkatesa Perumal College of Engineering and Technology","Chittoor"],"JG":["Sri Venkateswara College of Computer Sciences","Chittoor"],"BF":["Sri Venkateswara College of Engineering","Chittoor"],"78":["Sri Venkateswara College of Engineering and Technology Autonomous","Chittoor"],"GT":["Sri Venkateswara College of Pharmacy","Chittoor"],"9E":["Sri Venkateswara Engineering College for Women","Chittoor"],"4J":["Swetha Institute of Technology and Science","Chittoor"],"BP":["Vaishnavi Institute of Technology","Chittoor"],"9J":["Vaishnavi Institute of Technology for women","Chittoor"],"4M":["Vemu Institute of Technology","Chittoor"],"Q1":["Sri Lakshmi Narasimha College of Pharmacy","Chittoor"],"4P":["Yogananda Institute of Technology and Science","Chittoor"],"AF":["Krishna Teja Pharmacy College","Chittoor"],"9L":["Siddartha Educational Academy Group of Institutions Integrated Campus","Chittoor"],"4H":["Sri Chaitanya Institute of Engineering and Technology","Anantapur"],"2G":["Anantha Lakshmi Institute of Technology and Sciences","Anantapur"],"T1":["Balaji College of Pharmacy","Anantapur"],"JD":["Chiranjeevi Reddy Group of Institutions","Anantapur"],"F2":["Gates Institute of Technology","Anantapur"],"KG":["Raghavendra Institute of Management Sciences","Anantapur"],"74":["Intell Engineering College","Anantapur"],"F5":["Intellectual Institute of Technology Formerly Moula Ali College of Engineering and Technology","Anantapur"],"3N":["P.V.K.K. Institute of Technology","Anantapur"],"L8":["Raghavendra Institute of Pharmaceutical Education and Research","Anantapur"],"4D":["Shri Sai Institute of Engineering and Technology","Anantapur"],"9A":["Shri Shirdi Sai Institute of Science and Engineering","Anantapur"],"KE":["C.V.Raman Institute of Management Studies","Anantapur"],"JX":["Sri Balaji P.G College MCA","Anantapur"],"9B":["Sir C.V.Raman Institute of Technology and Sciences","Anantapur"],"HY":["Sree Vyshnavi MBA College","Anantapur"],"JY":["Sri Balaji P.G College MBA","Anantapur"],"JF":["St.Mark Educational Institution Society Group of Institution","Anantapur"],"G8":["Sri Krishna Devaraya Engineering College","Anantapur"],"9U":["Sri Srinivasa Institute of Management","Anantapur"],"9F":["Sri Venkateswara Institute of Technology","Anantapur"],"4G":["Srinivasa Ramanujan Institute of Technology","Anantapur"],"HU":["Tadipatri Engineering College","Anantapur"],"2R":["Chiranjeevi Reddy Institute of Engineering and Technology","Anantapur"],"3A":["Global College of Engineering and Technology","Y.S.R"],"8Q":["Acharya college of Engineering","Y.S.R"],"8U":["Goutami Institute of Technology and Management for Women","Y.S.R"],"2F":["Akshaya Bharathi Institute of Technology","Y.S.R"],"M7":["Annamacharya College of Pharmacy","Y.S.R"],"HM":["Annamacharya Institute of Technology and Sciences","Y.S.R"],"70":["Annamacharya Institute of Technology and Sciences Autonomous","Y.S.R"],"BC":["Kandula Obula Reddy Memorial College of Engineering","Y.S.R"],"FN":["Fathima Institute of Pharmacy","Y.S.R"],"5N":["Annamacharya P.G.College of Computer Studies","Y.S.R"],"9R":["Balaji Institute of I.T and Management","Y.S.R"],"8R":["Balaji Institute of Technology and Science","Y.S.R"],"5K":["Bharath College of Engineering and Technology for Women","Y.S.R"],"2P":["Chaitanya Bharathi Institute of Technology","Y.S.R"],"HQ":["Dr.Y.S.Rajasekhar Reddy Institute of Engineering and Technology","Y.S.R"],"5M":["Fathima Institute of Technology and Management","Y.S.R"],"JK":["GITAMS BUSINESS AND IT SCHOOL","Y.S.R"],"HK":["K.S.R.M College of Management Studies","Y.S.R"],"HL":["K.S.R.M. College of Computer Studies","Y.S.R"],"9Y":["K.S.R.M. College of Engineering","Y.S.R"],"3H":["Kandula Lakshumma Memorial College of Engineering for Women","Y.S.R"],"9T":["Madhura Sai Institute of IT and Management","Y.S.R"],"72":["Madina Engineering College","Y.S.R"],"3M":["Modugula Kalavathamma Institute of Technology for Women","Y.S.R"],"44":["P.Rami Reddy Memorial College of Pharmacy","Y.S.R"],"G9":["Nirmala College of Pharmacy","Y.S.R"],"JR":["S.S.K INSTITUTE OF BUSINESS MANAGEMENT","Y.S.R"],"3Q":["Rajoli Veera Reddy Padmaja Engineering College for Women","Y.S.R"],"JL":["S.V. PG College","Y.S.R"],"HD":["Sri Sai College of IT and Management","Y.S.R"],"HE":["Sharada Post Graduate Institute of Research and Technological Sciences","Y.S.R"],"HH":["Sri Datta Sai College of MCA","Y.S.R"],"JZ":["Sri Datta Sai School of Business","Y.S.R"],"4T":["Sri Lakshmi Venkateswara Institute of Pharmaceutical Sciences","Y.S.R"],"KH":["Sri Venkateswara College of Engineering","Y.S.R"],"F7":["SRI SAI INSTITUTE OF TECHNOLOGY AND SCIENCE","Y.S.R"],"9W":["Vasavi Institute of Management and Computer Sciences","Y.S.R"],"BG":["Sri Venkateswara Institute of Science and Technology","Y.S.R"],"DC":["Srinivasa Institute of Pharmaceutical Sciences","Y.S.R"],"9H":["Srinivasa Institute of Technology and Science","Y.S.R"],"L2":["Vaagdevi Institute of Technology and Science","Y.S.R"],"4U":["Vasavi Institute of Pharmaceutical Sciences","Y.S.R"],"9K":["Vignana Bharathi Institute of Technology","Y.S.R"],"HJ":["VIKAS INSTITUTE OF BUSINESS MANAGEMENT","Y.S.R"],"8Y":["Narayanadri Institute of Science and Technology","Y.S.R"],"2N":["Brindavan Institute of Technology and Science","Kurnool"],"E8":["Alfa College of Engineering and Technology","Kurnool"],"JP":["B.V.R Institute of Engineering and Technology","Kurnool"],"2K":["Bheema Institute of Technology and Science","Kurnool"],"JC":["Bheemi Reddy Institute of Management Science","Kurnool"],"Y0":["Creative Educational Societys College of Pharmacy","Kurnool"],"JW":["Dr.Jyothiramayi Degree College MBA","Kurnool"],"2T":["Dr.K.V.Subba Reddy College of Engineering for Women","Kurnool"],"JH":["Dr.K.V.Subba Reddy Institute of Management","Kurnool"],"JJ":["Dr.K.V.Subba Reddy School of Business Management","Kurnool"],"ER":["Dr.K.V.Subba Reddy Institute of Pharmacy","Kurnool"],"FH":["Dr.K.V.Subba Reddy Institute of Technology","Kurnool"],"9X":["G.Pulla Reddy Engineering College","Kurnool"],"AT":["G.Pullaiah College of Engineering and Technology","Kurnool"],"2J":["Geethanjali College of Engineering and Tech","Kurnool"],"3C":["Indira Priyadarshini College of Engineering and Technology for Women","Kurnool"],"EH":["Kottam College of Engineering","Kurnool"],"3J":["Kottam Karunakara Reddy Institute of Technology","Kurnool"],"3T":["Ravindra College of Engineering for Women","Kurnool"],"K5":["Safa College of Engineering and Technology","Kurnool"],"Q2":["Safa College of Pharmacy","Kurnool"],"9G":["Srinivasa College of Engineering and Technology","Kurnool"],"G3":["St. Johns College of Engineering and Technology","Kurnool"],"EA":["St. Johns College of Pharmaceutical Sciences","Kurnool"],"BM":["Stanley Stephen College of Engineering and Technology","Kurnool"],"O":["Sumourya Institute of Management","Kurnool"],"ASVS":["SVR Institute of Management","Kurnool"],"SYLW":["Syamaladevi Institute of Technology for Women","Kurnool"],"MIPR":["Mother Teresa Institute of Pharmaceutical Education & Research","Kurnool"],"GKPS":["Gokula Krishna College of Pharmacy","Kurnool"],"L4":["MEKAPATI RAJAMOHAN REDDY INSTITUTE OF TECHNOLOGY AND SCIENCE","Nellore"],"HN":["Andhra Engineering College","Nellore"],"G2":["Audisankara College of Engineering and Technology","Nellore"],"HP":["Audisankara College of Engineering for Women","Nellore"],"9Q":["Audisankara College of P.G. Studies","Nellore"],"2H":["Audisankara Institute of Technology","Nellore"],"H0":["AVS College of Engineering and Technology","Nellore"],"F8":["Gokula Krishna College of Engineering","Nellore"],"2M":["Brahmaiah College of Engineering","Nellore"],"8T":["Damisetty Bala Suresh Institute of Technology","Nellore"],"2U":["Geethanjali Institute of Science and Technology","Nellore"],"Y1":["Jagans College of Pharmacy","Nellore"],"Z7":["Gokula Krishna College of Pharmacy","Nellore"],"3E":["Jagans College of Engineering and Technology","Nellore"],"KB":["N.B.K.R. Institute of Science and Technology","Nellore"],"HG":["Master Institute of Management Science and Technology","Nellore"],"G1":["Priyadarshini College of Engineering","Nellore"],"P2":["Raos College of Pharmacy","Nellore"],"F1":["Narayana Engineering College","Nellore"],"71":["Narayana Engineering College","Nellore"],"4Q":["Narayana Pharmacy College","Nellore"],"HF":["Noble College of Computer Sciences MBA","Nellore"],"73":["Parvatha Reddy Babul Reddy Visvodaya Institute of Technology and Science","Nellore"],"DM":["Ratnam Institute of Pharmacy","Nellore"],"R6":["Priyadarshini College of Engineering Technology","Nellore"],"8Z":["Priyadarshini Institute of Technology","Nellore"],"K2":["Quba College of Engineering and Technology","Nellore"],"3R":["Rami Reddy Subbarami Reddy Engineering College","Nellore"],"CN":["S.Chaavan College of Pharmacy","Nellore"],"DK":["Saastra College of Pharmaceutical Educational and Research","Nellore"],"9C":["SKR College of Engineering and Technology","Nellore"],"DJ":["Sashikanth Reddy College of Pharmacy","Nellore"],"JN":["Sree Venkateswara College of Engineering","Nellore"],"9D":["Sri Padmavathi Engineering College","Nellore"],"4F":["Sri Raghavendra Institute of Science and Technology","Nellore"],"9P":["Sun Institute of Pharmaceutical Education and Research Kakupalli Nellore","Nellore"],"9N":["Swathi College of Pharmacy","Nellore"],"Q3":["Vagdevi College of Pharmacy and Research Centre","Nellore"],"4N":["Visvodaya Engineering College","Nellore"],"3K":["Balaji Institute of Engineering and Management Studies","Nellore"]};
+const EXAMS=["B.TECH IV YEAR I SEMESTER (R23) REGULAR NOVEMBER 2026 EXAMINATIONS","B.TECH III YEAR I SEMESTER (R23) REGULAR & SUPPLEMENTARY NOVEMBER 2026 EXAMINATIONS","OTHER"];
+const SUBJ=["DEEP LEARNING (23A30602T)", "GENERATIVE AI & PROMPT ENGINEERING (23A31701)", "BUSINESS ETHICS AND CORPORATE GOVERNANCE (23A52701A)", "MANAGEMENT SCIENCE (23A52701C)", "RADAR ENGINEERING (23A04702A)", "EXPLAINABLE AI & MODEL INTERPRETABILITY (23A31702A)", "SOFTWARE ARCHITECTURE & DESIGN PATTERNS (23A05701A)", "INTERNET OF THINGS (23A35501T)", "CELLULAR & MOBILE COMMUNICATIONS (23A04702C)", "ARTIFICIAL INTELLIGENCE (23A31301T)", "ANALOG & DIGITAL IC APPLICATIONS (23A04501T)", "MICROPROCESSORS & MICROCONTROLLERS (23A04503T)", "COMPUTER VISION & IMAGE PROCESSING (23A31503)", "INTRODUCTION TO QUANTUM TECHNOLOGIES & APPLICATIONS (23A05503)"];
+const $=id=>document.getElementById(id);
+EXAMS.forEach(x=>$('exam').add(new Option(x,x)));
+SUBJ.forEach(x=>$('subj').add(new Option(x,x)));$('subj').add(new Option('OTHER','OTHER'));
+const upper=['name','cc','ocode','oname','oaddr','osubj','bn','lt','gt','bname','bank','branch','ifsc','pan'];
+upper.forEach(id=>$(id).addEventListener('input',e=>{const el=e.target,s=el.selectionStart,e2=el.selectionEnd,v=el.value.toUpperCase();if(v!==el.value){el.value=v;try{el.setSelectionRange(s,e2)}catch(_){}}}));
+['phone','scripts','tb','acc','ta','da','lodge','cb','cd'].forEach(id=>$(id).addEventListener('input',e=>{e.target.value=e.target.value.replace(/\D/g,'')}));
+let college=null;
+function lookup(){const c=$('cc').value.trim();const box=$('cbox');box.classList.remove('bad');
+ if(!c){college=null;$('cname').textContent='Enter the college code to see the college.';$('caddr').textContent='';$('other').hidden=true;$('other').style.display='none';return}
+ const r=COL[c];
+ if(r){college={code:c,name:r[0],address:r[1]};$('cname').textContent=r[0].toUpperCase();$('caddr').textContent='Address / district: '+r[1].toUpperCase();$('other').style.display='none'}
+ else{college=null;$('cname').textContent='Code "'+c+'" is not in the JNTUA list.';$('caddr').textContent='Check the code, or fill the college details below.';box.classList.add('bad');$('other').hidden=false;$('other').style.display='contents'}}
+$('cc').addEventListener('input',lookup);
+$('role').addEventListener('change',()=>{$('cbx').hidden=$('role').value!=='CHIEF EXAMINER'});
+$('subj').addEventListener('change',()=>{$('osw').hidden=$('subj').value!=='OTHER'});
+const V={
+ name:v=>/^[A-Z][A-Z .'\-]{1,}$/.test(v)||'Enter the name in letters only.',
+ cc:v=>/^[A-Z0-9]{2}$/.test(v)||'Enter the 2-character college code.',
+ phone:v=>/^[6-9]\d{9}$/.test(v)||'Enter a 10-digit mobile number.',
+ scripts:v=>/^\d{1,4}$/.test(v)&&+v>0||'Enter the number of scripts.',
+ tb:v=>/^\d{1,3}$/.test(v)&&+v>0||'Enter the total bundles.',
+ bn:v=>/^\d+(\s*,\s*\d+)*\.?$/.test(v)||'Use numbers separated by commas, e.g. 21,25,32.',
+ lt:v=>v===''||v==='NO'||/^\d+(\s*,\s*\d+)*\.?$/.test(v)||'Use numbers separated by commas, or NO.',
+ gt:v=>v===''||v==='NO'||/^\d+(\s*,\s*\d+)*\.?$/.test(v)||'Use numbers separated by commas, or NO.',
+ bname:v=>v.length>1||'Enter the name as per bank.',
+ acc:v=>/^\d{9,18}$/.test(v)||'Account number is 9 to 18 digits.',
+ bank:v=>v.length>1||'Enter the bank name.',branch:v=>v.length>1||'Enter the branch.',
+ ifsc:v=>/^[A-Z]{4}0[A-Z0-9]{6}$/.test(v)||'IFSC is 11 characters, e.g. SBIN0001197.',
+ pan:v=>/^[A-Z]{5}\d{4}[A-Z]$/.test(v)||'PAN looks like ABCDE1234F.',
+ ta:v=>v===''||/^\d{1,6}$/.test(v)||'Digits only.',da:v=>v===''||/^\d{1,6}$/.test(v)||'Digits only.',lodge:v=>v===''||/^\d{1,6}$/.test(v)||'Digits only.',
+ cb:v=>$('role').value!=='CHIEF EXAMINER'||(/^\d{1,3}$/.test(v)&&+v>0)||'Enter the bundles checked.',
+ cd:v=>$('role').value!=='CHIEF EXAMINER'||(/^[1-9]$/.test(v))||'Enter days (1-9).',
+ exam:v=>!!v||'Select the examination.',subj:v=>!!v||'Select the subject.'
+};
+const val=id=>$(id).value.trim().replace(/\s+/g,' ');
+function check(){let bad=null;const ids=Object.keys(V).concat(college?[]:($('cc').value&&!college?['ocode','oname','oaddr']:[]),$('subj').value==='OTHER'?['osubj']:[]);
+ document.querySelectorAll('.err').forEach(e=>e.textContent='');document.querySelectorAll('[aria-invalid]').forEach(e=>e.removeAttribute('aria-invalid'));
+ ids.forEach(id=>{let r=V[id]?V[id](val(id)):(val(id).length>1||'Required.');if(r!==true){document.querySelector('[data-e="'+id+'"]').textContent=r;$(id).setAttribute('aria-invalid','true');bad=bad||$(id)}});
+ return bad}
+$('f').addEventListener('submit',async e=>{e.preventDefault();
+ const bad=check();if(bad){bad.focus();$('msg').textContent='Fix the highlighted fields.';return}
+ $('msg').textContent='';
+ const c=college||{code:val('ocode'),name:val('oname'),address:val('oaddr')};
+ const rec={timestamp:new Date().toISOString(),faculty_name:val('name'),college_code:val('cc'),college_name:c.name.toUpperCase(),college_address:c.address.toUpperCase(),college_in_list:!!college,phone:val('phone'),
+  examination:val('exam'),subject:val('subj')==='OTHER'?val('osubj'):val('subj'),no_of_scripts:+val('scripts'),bundle_numbers:val('bn'),total_bundles:+val('tb'),bundles_lt_40:val('lt')||'NO',bundles_gt_40:val('gt')||'NO',
+  examiner_name_bank:val('bname'),account_no:val('acc'),bank:val('bank'),branch:val('branch'),ifsc:val('ifsc'),pan:val('pan'),ta:val('ta')||'',da:val('da')||'',lodge:val('lodge')||'',role:val('role'),chief_bundles:$('role').value==='CHIEF EXAMINER'?+val('cb'):'',chief_days:$('role').value==='CHIEF EXAMINER'?+val('cd'):''};
+ $('go').disabled=true;$('msg').textContent='Submitting...';
+ try{await fetch(WEBAPP_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(rec)})}catch(err){$('go').disabled=false;$('msg').textContent='Could not submit. Check your connection and try again.';return}
+ const rows=[['Name',rec.faculty_name],['College',rec.college_code+' · '+rec.college_name],['Subject',rec.subject],['Scripts / bundles',rec.no_of_scripts+' / '+rec.total_bundles],['Phone',rec.phone]];
+ $('sum').replaceChildren(...rows.flatMap(([k,v])=>{const a=document.createElement('dt'),b=document.createElement('dd');a.textContent=k;b.textContent=v;return[a,b]}));
+ $('f').hidden=true;$('ok').hidden=false;window.scrollTo(0,0)});
+$('again').addEventListener('click',()=>{$('f').reset();college=null;lookup();$('osw').hidden=true;$('cbx').hidden=true;$('f').hidden=false;$('ok').hidden=true;$('go').disabled=false;$('msg').textContent=''});
+</script>
+
+</body></html>
